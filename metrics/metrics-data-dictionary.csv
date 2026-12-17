@@ -1,0 +1,15 @@
+field,description,format_or_values
+record_id,Identificador único de la fila de medición,Entero
+service_name,Nombre del servicio o identificador de la ejecución del laboratorio,Texto
+approach,Método de creación,manual o golden-path
+request_started_at,Fecha y hora en que comenzó la solicitud de creación del servicio,Marca de tiempo ISO-8601
+repository_created_at,Fecha y hora en que se creó el repositorio de GitHub,Marca de tiempo ISO-8601
+repository_ready_at,Fecha y hora en que el repositorio y el código inicial estuvieron listos,Marca de tiempo ISO-8601
+first_ci_started_at,Fecha y hora de inicio de la primera ejecución de CI,Marca de tiempo ISO-8601
+first_successful_ci_at,Fecha y hora de la primera ejecución exitosa de CI,Marca de tiempo ISO-8601
+required_controls_passed,Cantidad de controles de estándares obligatorios aprobados,Entero
+required_controls_total,Cantidad total de controles de estándares obligatorios,Entero
+tests_passed_first_ci,Indica si las pruebas pasaron en la primera ejecución de CI,true o false
+build_passed_first_ci,Indica si la compilación pasó en la primera ejecución de CI,true o false
+created_from_template,Indica si el servicio se creó desde la plantilla Golden Path,true o false
+notes,Contexto o explicación,Texto
