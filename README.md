@@ -14,9 +14,10 @@ El servicio utiliza **Node.js 22 o superior, TypeScript en modo estricto y Expre
 |---|---|---|
 | `GET /health` | Consulta básica del estado de la aplicación | `{"status":"ok","service":"customer-api"}` |
 | `GET /customers` | Devuelve dos clientes de ejemplo guardados en memoria | `{"data":[...]}` |
+| `GET /customers/:id` | Devuelve el cliente cuyo ID tiene el formato `cust-NNN` | `{"data":{"id":"cust-001","name":"Ana Pérez","email":"ana@example.com"}}` |
 | Cualquier ruta desconocida | Devuelve una respuesta uniforme de recurso no encontrado | `{"error":{"code":"NOT_FOUND","message":"Resource not found"}}` |
 
-Los datos son ilustrativos y se reinician cuando el proceso vuelve a iniciarse. No se incluyen base de datos, autenticación, autorización, escritura de datos mediante la API, limitación de solicitudes ni comprobaciones de disponibilidad listas para producción.
+Los IDs deben tener el formato `cust-` seguido de tres dígitos; un formato inválido devuelve `400` con el código `INVALID_ID`, y un ID válido que no existe devuelve `404`. Los datos son ilustrativos y se reinician cuando el proceso vuelve a iniciarse. No se incluyen base de datos, autenticación, autorización, escritura de datos mediante la API, limitación de solicitudes ni comprobaciones de disponibilidad listas para producción.
 
 ### 2. Controles de calidad automatizados
 
@@ -132,6 +133,7 @@ Por defecto, la API escucha en el puerto `3000`. Prueba los endpoints desde otra
 ```bash
 curl http://localhost:3000/health
 curl http://localhost:3000/customers
+curl http://localhost:3000/customers/cust-001
 ```
 
 Para desarrollar con recarga automática, ejecuta `npm run dev`. Puedes cambiar el puerto con `PORT=3001 npm run dev`.
